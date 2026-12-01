@@ -1,0 +1,10 @@
+# The same small model (Qwen3 1.7B) with and without its thinking mode, on 300 GSM8K maths problems, CPU only.
+# request_timeout only sets how long duelbench waits for an answer; it is not part of the cache key and does not
+# change any answer. Long thoughts take up to an hour per problem on a laptop CPU, hence 30 minutes.
+name: qwen3-thinking-gsm8k
+models:
+  - think-off=ollama:qwen3:1.7b?think=false&max_tokens=8192&num_ctx=10240&request_timeout=1800
+  - think-on=ollama:qwen3:1.7b?think=true&max_tokens=8192&num_ctx=10240&request_timeout=1800
+tasks: [gsm8k]
+limit: 300
+seed: 0

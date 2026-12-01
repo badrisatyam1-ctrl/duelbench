@@ -1,0 +1,9 @@
+# A CNN, a zero-shot CLIP and a small vision-language model on 1,000 ImageNetV2 photos (one per class), CPU only.
+name: cnn-clip-vlm-imagenetv2
+models:
+  - resnet50=timm:resnet50.a1_in1k
+  - clip=clip:openai/clip-vit-base-patch32
+  - qwen3.5-0.8b=ollama:qwen3.5:0.8b?think=false
+tasks: [imagenet_v2]
+limit: 1000
+seed: 0

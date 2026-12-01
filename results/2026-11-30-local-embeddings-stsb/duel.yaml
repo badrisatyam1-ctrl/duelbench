@@ -1,0 +1,8 @@
+# Three local embedding models on the whole STS-B test split (1,379 sentence pairs), CPU only.
+name: local-embeddings-stsb
+models:
+  - nomic=ollama:nomic-embed-text
+  - embeddinggemma=ollama:embeddinggemma:300m
+  - minilm=st:sentence-transformers/all-MiniLM-L6-v2
+tasks: [stsb]
+seed: 0

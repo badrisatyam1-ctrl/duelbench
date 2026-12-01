@@ -1,0 +1,276 @@
+{
+  "run": {
+    "duelbench": "0.1.0",
+    "created": "2026-11-30T14:16:03",
+    "command": "duel run /duels/embeddings-stsb.yaml --name fondateur-embeddings-stsb --out runs -q",
+    "status": "complete",
+    "duration_s": 10.4,
+    "machine": {
+      "os": "Linux 7.0.0-43-generic",
+      "machine": "x86_64",
+      "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+      "cpu_count": 8,
+      "memory_gb": 7.3,
+      "gpus": [],
+      "python": "3.12.16"
+    },
+    "models": [
+      {
+        "label": "nomic",
+        "backend": "ollama",
+        "name": "nomic-embed-text",
+        "capabilities": [
+          "embed"
+        ],
+        "params": {},
+        "host": "http://ollama:11434",
+        "family": "nomic-bert",
+        "parameter_size": "137M",
+        "quantization_level": "F16",
+        "format": "gguf",
+        "digest": "0a109f422b47"
+      },
+      {
+        "label": "embeddinggemma",
+        "backend": "ollama",
+        "name": "embeddinggemma:300m",
+        "capabilities": [
+          "embed"
+        ],
+        "params": {},
+        "host": "http://ollama:11434",
+        "family": "gemma3",
+        "parameter_size": "307.58M",
+        "quantization_level": "BF16",
+        "format": "gguf",
+        "digest": "85462619ee72"
+      },
+      {
+        "label": "minilm",
+        "backend": "st",
+        "name": "sentence-transformers/all-MiniLM-L6-v2",
+        "capabilities": [
+          "embed"
+        ],
+        "params": {},
+        "device": "cpu",
+        "batch_size": 32,
+        "device_name": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+        "load_s": 7.0,
+        "params_m": 22.7
+      }
+    ],
+    "judge": null,
+    "warnings": [],
+    "skipped": [],
+    "stopped": {},
+    "cache": {
+      "hits": 4137,
+      "misses": 0,
+      "new_calls": 0,
+      "path": "/cache/duelbench/cache.sqlite"
+    },
+    "sandbox": null,
+    "options": {
+      "limit": null,
+      "epochs": null,
+      "seed": 0,
+      "out_dir": "runs",
+      "name": "fondateur-embeddings-stsb",
+      "cache": true,
+      "cache_path": null,
+      "sandbox": "auto",
+      "allow_unsafe_exec": false,
+      "sandbox_cpus": 1.0,
+      "judge": null,
+      "max_retries": 4,
+      "fail_after": 8,
+      "limit_mode": "random",
+      "sample_ids": null,
+      "progress": true,
+      "quiet": true,
+      "command": "duel run /duels/embeddings-stsb.yaml --name fondateur-embeddings-stsb --out runs -q"
+    }
+  },
+  "tasks": [
+    {
+      "name": "stsb",
+      "kind": "embed",
+      "metric": "spearman x100",
+      "higher_is_better": true,
+      "corpus_metric": true,
+      "n_selected": 1379,
+      "n_total": 1379,
+      "epochs": 1,
+      "chance": null,
+      "description": "How well the cosine similarity of two sentence embeddings follows human similarity ratings (0 to 5, rescaled), measured by Spearman's rank correlation.",
+      "source": "https://huggingface.co/datasets/sentence-transformers/stsb",
+      "license": "see the dataset card",
+      "citation": "Cer et al., SemEval-2017 Task 1: Semantic Textual Similarity (2017)",
+      "notes": [],
+      "params": {},
+      "redact": false,
+      "models": {
+        "nomic": {
+          "n": 1379,
+          "records": 1379,
+          "epochs": 1,
+          "score": {
+            "mean": 84.24306889604726,
+            "lo": 82.28026517675426,
+            "hi": 85.90961938694385,
+            "interval": "bootstrap"
+          },
+          "errors": 0,
+          "not_run": 0,
+          "scorer_errors": 0,
+          "truncated": 0.0,
+          "refusals": 0,
+          "secondary": {},
+          "efficiency": {
+            "latency_median_s": 0.0964,
+            "latency_p90_s": 0.1543,
+            "output_tokens_mean": null,
+            "input_tokens_mean": 28.301667875271935,
+            "decode_tok_s_median": null,
+            "calls_mean": 1.0,
+            "cached_share": 1.0,
+            "wall_s": 1.35,
+            "reasoning_chars_mean": null
+          }
+        },
+        "embeddinggemma": {
+          "n": 1379,
+          "records": 1379,
+          "epochs": 1,
+          "score": {
+            "mean": 84.85181825892423,
+            "lo": 83.04714207595129,
+            "hi": 86.36161994868309,
+            "interval": "bootstrap"
+          },
+          "errors": 0,
+          "not_run": 0,
+          "scorer_errors": 0,
+          "truncated": 0.0,
+          "refusals": 0,
+          "secondary": {},
+          "efficiency": {
+            "latency_median_s": 0.2125,
+            "latency_p90_s": 0.26582,
+            "output_tokens_mean": null,
+            "input_tokens_mean": 28.66569978245105,
+            "decode_tok_s_median": null,
+            "calls_mean": 1.0,
+            "cached_share": 1.0,
+            "wall_s": 0.62,
+            "reasoning_chars_mean": null
+          }
+        },
+        "minilm": {
+          "n": 1379,
+          "records": 1379,
+          "epochs": 1,
+          "score": {
+            "mean": 82.03013947512558,
+            "lo": 79.75917416805704,
+            "hi": 83.99646169750966,
+            "interval": "bootstrap"
+          },
+          "errors": 0,
+          "not_run": 0,
+          "scorer_errors": 0,
+          "truncated": 0.0,
+          "refusals": 0,
+          "secondary": {},
+          "efficiency": {
+            "latency_median_s": 0.0252,
+            "latency_p90_s": 0.03692000000000001,
+            "output_tokens_mean": null,
+            "input_tokens_mean": null,
+            "decode_tok_s_median": null,
+            "calls_mean": 1.0,
+            "cached_share": 1.0,
+            "wall_s": 1.35,
+            "reasoning_chars_mean": null
+          }
+        }
+      },
+      "comparisons": [
+        {
+          "n": 1379,
+          "diff": -0.6087493628769636,
+          "lo": -1.8585027955789775,
+          "hi": 0.6151396390538906,
+          "a_lo": 82.28026517675426,
+          "a_hi": 85.90961938694385,
+          "b_lo": 83.04714207595129,
+          "b_hi": 86.36161994868309,
+          "p_value": 0.348,
+          "test": "paired bootstrap (2000 resamples)",
+          "mean_a": 84.24306889604726,
+          "mean_b": 84.85181825892423,
+          "a": "nomic",
+          "b": "embeddinggemma",
+          "p_holm": 0.348,
+          "verdict": {
+            "winner": null,
+            "text": "no clear difference"
+          }
+        },
+        {
+          "n": 1379,
+          "diff": 2.2129294209216823,
+          "lo": 1.0246380668187736,
+          "hi": 3.319011246113127,
+          "a_lo": 82.28026517675426,
+          "a_hi": 85.90961938694385,
+          "b_lo": 79.75917416805704,
+          "b_hi": 83.99646169750966,
+          "p_value": 0.0005,
+          "test": "paired bootstrap (2000 resamples)",
+          "mean_a": 84.24306889604726,
+          "mean_b": 82.03013947512558,
+          "a": "nomic",
+          "b": "minilm",
+          "p_holm": 0.0015,
+          "verdict": {
+            "winner": "nomic",
+            "text": "nomic is better"
+          }
+        },
+        {
+          "n": 1379,
+          "diff": 2.821678783798646,
+          "lo": 1.2832454094092554,
+          "hi": 4.3384733638160915,
+          "a_lo": 83.04714207595129,
+          "a_hi": 86.36161994868309,
+          "b_lo": 79.75917416805704,
+          "b_hi": 83.99646169750966,
+          "p_value": 0.001,
+          "test": "paired bootstrap (2000 resamples)",
+          "mean_a": 84.85181825892423,
+          "mean_b": 82.03013947512558,
+          "a": "embeddinggemma",
+          "b": "minilm",
+          "p_holm": 0.002,
+          "verdict": {
+            "winner": "embeddinggemma",
+            "text": "embeddinggemma is better"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "significant_wins": {
+      "nomic": 1,
+      "embeddinggemma": 1,
+      "minilm": 0
+    },
+    "decided": 2,
+    "undecided": 1
+  },
+  "n_comparisons": 3
+}

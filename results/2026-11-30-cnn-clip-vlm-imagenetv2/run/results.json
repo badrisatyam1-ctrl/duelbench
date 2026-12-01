@@ -1,0 +1,314 @@
+{
+  "run": {
+    "duelbench": "0.1.0",
+    "created": "2026-11-30T14:16:46",
+    "command": "duel run /duels/vision-imagenetv2.yaml --name fondateur-vision-imagenetv2 --out runs -q",
+    "status": "complete",
+    "duration_s": 5243.8,
+    "machine": {
+      "os": "Linux 7.0.0-43-generic",
+      "machine": "x86_64",
+      "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+      "cpu_count": 8,
+      "memory_gb": 7.3,
+      "gpus": [],
+      "python": "3.12.16"
+    },
+    "models": [
+      {
+        "label": "resnet50",
+        "backend": "timm",
+        "name": "resnet50.a1_in1k",
+        "capabilities": [
+          "classify"
+        ],
+        "params": {},
+        "device": "cpu",
+        "batch_size": 32,
+        "device_name": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+        "load_s": 3.03,
+        "params_m": 25.6
+      },
+      {
+        "label": "clip",
+        "backend": "clip",
+        "name": "openai/clip-vit-base-patch32",
+        "capabilities": [
+          "classify"
+        ],
+        "params": {},
+        "device": "cpu",
+        "batch_size": 32,
+        "device_name": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+        "load_s": 2.62,
+        "params_m": 151.3
+      },
+      {
+        "label": "qwen3.5-0.8b",
+        "backend": "ollama",
+        "name": "qwen3.5:0.8b",
+        "capabilities": [
+          "generate",
+          "thinking",
+          "tools",
+          "vision"
+        ],
+        "params": {},
+        "host": "http://ollama:11434",
+        "family": "qwen35",
+        "parameter_size": "752.39M",
+        "quantization_level": "Q8_0",
+        "format": "gguf",
+        "digest": "de63045f2975"
+      }
+    ],
+    "judge": null,
+    "warnings": [],
+    "skipped": [],
+    "stopped": {},
+    "cache": {
+      "hits": 2000,
+      "misses": 1000,
+      "new_calls": 999,
+      "path": "/cache/duelbench/cache.sqlite"
+    },
+    "sandbox": null,
+    "options": {
+      "limit": 1000,
+      "epochs": null,
+      "seed": 0,
+      "out_dir": "runs",
+      "name": "fondateur-vision-imagenetv2",
+      "cache": true,
+      "cache_path": null,
+      "sandbox": "auto",
+      "allow_unsafe_exec": false,
+      "sandbox_cpus": 1.0,
+      "judge": null,
+      "max_retries": 4,
+      "fail_after": 8,
+      "limit_mode": "random",
+      "sample_ids": null,
+      "progress": true,
+      "quiet": true,
+      "command": "duel run /duels/vision-imagenetv2.yaml --name fondateur-vision-imagenetv2 --out runs -q"
+    }
+  },
+  "tasks": [
+    {
+      "name": "imagenet_v2",
+      "kind": "classify",
+      "metric": "top-1 accuracy",
+      "higher_is_better": true,
+      "corpus_metric": false,
+      "n_selected": 1000,
+      "n_total": 10000,
+      "epochs": 1,
+      "chance": 0.001,
+      "description": "A fresh test set collected like the original ImageNet validation set; models typically lose 10 to 15 points compared with ImageNet, which measures how well they generalise.",
+      "source": "https://huggingface.co/datasets/vaishaal/ImageNetV2",
+      "license": "MIT",
+      "citation": "Recht et al., Do ImageNet Classifiers Generalize to ImageNet?, ICML (2019)",
+      "notes": [
+        "Vision-language chat models answer by letter when there are at most 26 classes; with more, they are asked to name the object as precisely as they can, and the name is matched to the classes by words (then spelling). This favours specialised classifiers: a chat model that answers 'fish' or 'dog' loses an item whose class is a species or a breed."
+      ],
+      "params": {},
+      "redact": false,
+      "models": {
+        "resnet50": {
+          "n": 1000,
+          "records": 1000,
+          "epochs": 1,
+          "score": {
+            "mean": 0.686,
+            "lo": 0.6565687920179984,
+            "hi": 0.7140076538253751,
+            "se": 0.014683991951088085,
+            "interval": "Wilson"
+          },
+          "errors": 0,
+          "not_run": 0,
+          "scorer_errors": 0,
+          "truncated": 0.0,
+          "refusals": 0,
+          "secondary": {
+            "top5": 0.868
+          },
+          "efficiency": {
+            "latency_median_s": 0.1478,
+            "latency_p90_s": 0.1595,
+            "output_tokens_mean": null,
+            "input_tokens_mean": null,
+            "decode_tok_s_median": null,
+            "calls_mean": 1.0,
+            "cached_share": 1.0,
+            "wall_s": 1.07,
+            "reasoning_chars_mean": null
+          }
+        },
+        "clip": {
+          "n": 1000,
+          "records": 1000,
+          "epochs": 1,
+          "score": {
+            "mean": 0.527,
+            "lo": 0.4960112345098614,
+            "hi": 0.5577821205319188,
+            "se": 0.01579621855130273,
+            "interval": "Wilson"
+          },
+          "errors": 0,
+          "not_run": 0,
+          "scorer_errors": 0,
+          "truncated": 0.0,
+          "refusals": 0,
+          "secondary": {
+            "top5": 0.817
+          },
+          "efficiency": {
+            "latency_median_s": 0.1084,
+            "latency_p90_s": 0.1159,
+            "output_tokens_mean": null,
+            "input_tokens_mean": null,
+            "decode_tok_s_median": null,
+            "calls_mean": 1.0,
+            "cached_share": 1.0,
+            "wall_s": 0.56,
+            "reasoning_chars_mean": null
+          }
+        },
+        "qwen3.5-0.8b": {
+          "n": 1000,
+          "records": 1000,
+          "epochs": 1,
+          "score": {
+            "mean": 0.28,
+            "lo": 0.25305370081259326,
+            "hi": 0.30863007292105105,
+            "se": 0.014205696104091546,
+            "interval": "Wilson"
+          },
+          "errors": 1,
+          "not_run": 0,
+          "scorer_errors": 0,
+          "first_error": "qwen3.5-0.8b: HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (4122 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":4122,\"n_ctx\":4096}}",
+          "truncated": 0.0,
+          "refusals": 0,
+          "secondary": {
+            "top5": 0.3893893893893894
+          },
+          "efficiency": {
+            "latency_median_s": 4.0372,
+            "latency_p90_s": 5.26994,
+            "output_tokens_mean": 2.7527527527527527,
+            "input_tokens_mean": 289.46446446446447,
+            "decode_tok_s_median": null,
+            "calls_mean": 0.999,
+            "cached_share": 0.0,
+            "wall_s": 5237.68,
+            "reasoning_chars_mean": null
+          }
+        }
+      },
+      "comparisons": [
+        {
+          "n": 1000,
+          "mean_a": 0.686,
+          "mean_b": 0.527,
+          "diff": 0.159,
+          "se": 0.015936529514702157,
+          "df": 999,
+          "wins_a": 219,
+          "wins_b": 60,
+          "ties": 721,
+          "clustered": false,
+          "lo": 0.12739989987752245,
+          "hi": 0.1899653695835554,
+          "p_t": 2.0616870743894812e-22,
+          "mde": 0.04464754551641059,
+          "n_needed": 79,
+          "corr": 0.4551967226552355,
+          "test": "McNemar exact",
+          "p_value": 1.9575792065715977e-22,
+          "interval": "Bonett-Price",
+          "excluded": 0,
+          "a": "resnet50",
+          "b": "clip",
+          "p_holm": 1.9575792065715977e-22,
+          "verdict": {
+            "winner": "resnet50",
+            "text": "resnet50 is better"
+          }
+        },
+        {
+          "n": 1000,
+          "mean_a": 0.686,
+          "mean_b": 0.28,
+          "diff": 0.406,
+          "se": 0.018425620844451988,
+          "df": 999,
+          "wins_a": 455,
+          "wins_b": 49,
+          "ties": 496,
+          "clustered": false,
+          "lo": 0.36904270214253787,
+          "hi": 0.4413365393744282,
+          "p_t": 5.241627434859688e-88,
+          "mde": 0.05162094699237087,
+          "n_needed": 17,
+          "corr": 0.18676723349916863,
+          "test": "McNemar exact",
+          "p_value": 1.6542983946943903e-83,
+          "interval": "Bonett-Price",
+          "excluded": 0,
+          "a": "resnet50",
+          "b": "qwen3.5-0.8b",
+          "p_holm": 4.962895184083171e-83,
+          "verdict": {
+            "winner": "resnet50",
+            "text": "resnet50 is better"
+          }
+        },
+        {
+          "n": 1000,
+          "mean_a": 0.527,
+          "mean_b": 0.28,
+          "diff": 0.247,
+          "se": 0.018448071208972804,
+          "df": 999,
+          "wins_a": 324,
+          "wins_b": 77,
+          "ties": 599,
+          "clustered": false,
+          "lo": 0.21032728156338726,
+          "hi": 0.282686690492501,
+          "p_t": 1.013681061010497e-37,
+          "mde": 0.05168384360175364,
+          "n_needed": 44,
+          "corr": 0.247310229086631,
+          "test": "McNemar exact",
+          "p_value": 3.9153480278488525e-37,
+          "interval": "Bonett-Price",
+          "excluded": 0,
+          "a": "clip",
+          "b": "qwen3.5-0.8b",
+          "p_holm": 7.830696055697705e-37,
+          "verdict": {
+            "winner": "clip",
+            "text": "clip is better"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "significant_wins": {
+      "resnet50": 2,
+      "clip": 1,
+      "qwen3.5-0.8b": 0
+    },
+    "decided": 3,
+    "undecided": 0
+  },
+  "n_comparisons": 3
+}
