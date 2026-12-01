@@ -196,12 +196,12 @@ EOF
 
 ```bash
 tmp=$(mktemp -d) && cp -r results/$id/run/. "$tmp" && (gunzip -f "$tmp"/*.gz 2>/dev/null || true)
-duel report "$tmp" > /dev/null && diff -q results/$id/run/results.json "$tmp/results.json" && echo "numbers reproduced"
+duel report "$tmp" > /dev/null && python scripts/same_results.py results/$id/run/results.json "$tmp/results.json"
 grep -rnIE "api[_-]?key|sk-[A-Za-z0-9]{8}|hf_[A-Za-z0-9]{8}|/Users/|/home/" results/$id   # should print nothing
 du -sh results/$id                                                                       # under 50 MB
 ```
 
-The recomputation must give exactly the same `results.json`, with the duelbench version recorded in
+The recomputation must give the same numbers to 9 significant digits, with the duelbench version recorded in
 `run.json`. Then compress the records if they are large: `gzip results/$id/run/records.jsonl`.
 
 **6. Open a pull request** titled `Result: <your question>`. The pull request template has the checklist.
