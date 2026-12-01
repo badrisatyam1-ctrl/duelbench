@@ -382,6 +382,7 @@ def cmd_doctor(args) -> int:
     from .device import machine_info
     from .sandbox import docker_available, seatbelt_available
     from .util import hf_token, home_dir
+    from .models.openai_compat import PRESETS
 
     info = machine_info()
     print(f"duelbench {__version__} · Python {platform.python_version()} · {info['os']} · {info['cpu']} · "
@@ -418,8 +419,10 @@ def cmd_doctor(args) -> int:
     except Exception:  # noqa: BLE001
         print(f"\nOllama: not reachable at {host}")
     print("\nAPI keys (environment):")
-    for k in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "MISTRAL_API_KEY",
-              "GROQ_API_KEY", "TOGETHER_API_KEY", "DEEPSEEK_API_KEY", "XAI_API_KEY"):
+    key_vars = list(dict.fromkeys(
+        [key for _, key in PRESETS.values() if key] + ["ANTHROPIC_API_KEY"]
+    ))
+    for k in key_vars:
         print(f"  {'✓' if os.environ.get(k) else '·'} {k}")
     print(f"  {'✓' if hf_token() else '·'} Hugging Face token (needed for gated datasets: GPQA, HLE, ImageNet)")
     print(f"\ncache: {home_dir()}")

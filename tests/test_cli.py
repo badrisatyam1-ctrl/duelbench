@@ -3,6 +3,21 @@ import json
 from duelbench.cli import main
 
 
+def test_doctor_lists_provider_preset_keys(monkeypatch, capsys):
+    import duelbench.cli as cli
+
+    monkeypatch.setenv("FIREWORKS_API_KEY", "set")
+    async def no_docker():
+        return False
+
+    monkeypatch.setattr("duelbench.sandbox.docker_available", no_docker)
+    monkeypatch.setattr("duelbench.sandbox.seatbelt_available", lambda: False)
+    monkeypatch.setattr("duelbench.models.ollama.default_host", lambda: "http://127.0.0.1:1")
+    cli.cmd_doctor(None)
+    output = capsys.readouterr().out
+    assert "✓ FIREWORKS_API_KEY" in output
+
+
 def test_new_check_run_report(tmp_cwd, capsys):
     assert main(["new", "caps", "--kind", "generate"]) == 0
     assert main(["check", "tasks/caps"]) == 0
