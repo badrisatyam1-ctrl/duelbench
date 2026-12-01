@@ -41,5 +41,5 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
-      - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
+      - run: uv venv --python 3.12 && uv pip install -e ".[dev,hf]"   # hf: the MultiPL-E checks read real tests from the Hub
       - run: .venv/bin/pytest -q -m docker

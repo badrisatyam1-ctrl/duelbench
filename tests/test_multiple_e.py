@@ -40,6 +40,7 @@ def test_blank_lines_do_not_cut_a_ruby_function():
 @pytest.mark.docker
 @pytest.mark.parametrize("code", sorted(GOOD))
 def test_real_multiple_e_programs_pass_and_fail(code):
+    pytest.importorskip("datasets", reason="needs pip install 'duelbench[hf]'")
     from duelbench.registry import get_task
     from duelbench.sandbox import get_sandbox
 

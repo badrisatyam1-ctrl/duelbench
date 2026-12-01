@@ -18,7 +18,7 @@ start a discussion for questions, ideas and debates about methods and results.
 git clone <your fork> && cd duelbench
 uv venv && uv pip install -e ".[dev,hf]"      # or: python -m venv .venv && pip install -e ".[dev,hf]"
 pytest                                        # fast tests, no network, no Docker
-pytest -m docker                              # sandbox tests (needs Docker; pulls a few images)
+pytest -m docker                              # sandbox tests (needs Docker; pulls a few images; MultiPL-E ones need .[hf])
 ruff check src tests
 ```
 
