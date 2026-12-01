@@ -50,6 +50,20 @@ def test_local_servers_run_one_at_a_time():
     assert forced.fingerprint() == remote.fingerprint()
 
 
+def test_new_openai_compatible_local_presets():
+    from duelbench.models.base import LOCAL_MACHINE
+
+    expected = {
+        "llamafile": "http://localhost:8080/v1",
+        "jan": "http://localhost:1337/v1",
+        "koboldcpp": "http://localhost:5001/v1",
+    }
+    for provider, base_url in expected.items():
+        model = create_model(f"{provider}:model")
+        assert model.base_url == base_url
+        assert model.local and model.resource() == LOCAL_MACHINE
+
+
 def test_openai_request_and_response():
     seen = {}
 

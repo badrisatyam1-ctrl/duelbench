@@ -356,7 +356,8 @@ MODELS_HELP = """Contestant specs: [label=]backend:name[?option=value&...]
   anthropic:claude-opus-5-5?effort=high Anthropic (ANTHROPIC_API_KEY; pip install 'duelbench[anthropic]')
   gemini:gemini-3-flash                 Google, OpenAI-compatible endpoint (GEMINI_API_KEY)
   openrouter:<model> groq:<model> together:<model> mistral:<model> deepseek:<model> xai:<model> fireworks:<model>
-  vllm:<model> sglang:<model> llamacpp:<model> lmstudio:<model> mlx:<model>   local servers (base_url=...)
+  vllm:<model> sglang:<model> llamacpp:<model> lmstudio:<model> mlx:<model>
+  llamafile:<model> jan:<model> koboldcpp:<model>                         local servers (base_url=...)
   timm:resnet50.a1_in1k                 image classifier (pip install 'duelbench[vision]'), device=auto|cuda|mps|cpu
   clip:openai/clip-vit-base-patch32     zero-shot image classifier (CLIP or SigLIP)
   hf:Qwen/Qwen3-0.6B                    transformers chat model (pip install 'duelbench[transformers]')

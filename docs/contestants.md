@@ -21,9 +21,11 @@ A contestant that cannot take a task is skipped for that task, and the report sa
 ### APIs and servers speaking the OpenAI protocol
 
 `openai`, `openrouter`, `groq`, `together`, `mistral`, `deepseek`, `gemini`, `xai`, `fireworks` use the provider's
-endpoint and key (`OPENAI_API_KEY`, `OPENROUTER_API_KEY`, ...). `vllm`, `sglang`, `llamacpp`, `lmstudio`, `mlx`
+endpoint and key (`OPENAI_API_KEY`, `OPENROUTER_API_KEY`, ...). `vllm`, `sglang`, `llamacpp`, `lmstudio`, `mlx`,
+`llamafile`, `jan`, `koboldcpp`
 point to a local server (`http://localhost:8000/v1` for vLLM, `:30000` SGLang, `:8080` llama.cpp and
-`mlx_lm.server`, `:1234` LM Studio). Options: `base_url`, `api_key`, `api_key_env`, `capabilities`, `local`.
+`mlx_lm.server` and llamafile, `:1234` LM Studio, `:1337` Jan, `:5001` KoboldCpp). Options: `base_url`, `api_key`,
+`api_key_env`, `capabilities`, `local`.
 
 Requests carry text and images (as data URLs) and tools. When a server rejects a parameter (for instance
 `temperature` on a reasoning model, or `max_tokens` where `max_completion_tokens` is expected), duelbench drops

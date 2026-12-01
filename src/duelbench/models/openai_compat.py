@@ -41,6 +41,9 @@ PRESETS: dict[str, tuple[str, str | None]] = {
     "llamacpp": ("http://localhost:8080/v1", None),
     "mlx": ("http://localhost:8080/v1", None),
     "lmstudio": ("http://localhost:1234/v1", None),
+    "llamafile": ("http://localhost:8080/v1", None),
+    "jan": ("http://localhost:1337/v1", None),
+    "koboldcpp": ("http://localhost:5001/v1", None),
 }
 
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
