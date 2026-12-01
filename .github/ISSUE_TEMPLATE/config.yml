@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discussions (questions, ideas, debates, results to talk about)
+    url: https://github.com/cyyyp100/duelbench/discussions
+    about: Ask, share an idea, argue about a method or a result.

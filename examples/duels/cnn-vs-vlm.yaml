@@ -1,0 +1,10 @@
+# Three kinds of image AI on the same photos (pip install "duelbench[vision]").
+#   a CNN trained on ImageNet, a zero-shot CLIP, and a vision-language chat model through Ollama.
+name: cnn-vs-vlm
+models:
+  - resnet50=timm:resnet50.a1_in1k
+  - clip=clip:openai/clip-vit-base-patch32
+  - gemma=ollama:gemma3:4b
+tasks:
+  - imagenette
+limit: 300

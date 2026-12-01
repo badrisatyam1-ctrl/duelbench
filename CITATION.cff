@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use duelbench or its community results in your work, please cite it as below."
+title: "duelbench: head-to-head evaluation of AI systems with paired statistics"
+type: software
+authors:
+  - alias: cyyyp100
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/cyyyp100/duelbench"
+url: "https://github.com/cyyyp100/duelbench"
+abstract: >-
+  duelbench runs any AI against any other on exactly the same items (LLMs, local or through an API,
+  vision models, embedding models, agents, small specialised networks, any Python function or program)
+  and compares them item by item with paired statistics: confidence intervals, exact McNemar tests,
+  paired bootstrap, Holm correction and minimum detectable effects.
+keywords:
+  - benchmark
+  - evaluation
+  - llm-evaluation
+  - model-comparison
+  - local-ai
+  - statistics
+  - reproducibility

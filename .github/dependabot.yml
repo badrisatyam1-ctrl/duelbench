@@ -1,0 +1,11 @@
+# Keeps the pinned GitHub Actions up to date (one grouped pull request a month, to review and merge).
+# Vulnerable Python dependencies are reported separately by Dependabot alerts.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

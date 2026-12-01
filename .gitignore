@@ -1,0 +1,31 @@
+# personal notes (not published)
+FICHE.md
+
+# runs and caches
+runs/
+.duelbench/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# secrets
+.env
+.env.*

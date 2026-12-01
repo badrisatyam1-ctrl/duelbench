@@ -1,0 +1,37 @@
+name: Add an AI or a task
+description: A kind of model, a provider or a benchmark that duelbench cannot run yet.
+title: "Support: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Many AIs can already join through a Python function (`py:`) or any program that reads and writes JSON
+        (`cmd:`): see docs/contestants.md. Ask here when a native adapter or a built-in task would help others.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is missing?
+      options:
+        - A kind of model or a provider (a backend)
+        - A benchmark or a task
+        - A scorer or a metric
+        - A programming language for code tasks
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Links to the model, library, dataset or paper; its licence; how it is usually run or scored.
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help build it?
+      options:
+        - Yes, I can open a pull request
+        - I can test it
+        - Not this time

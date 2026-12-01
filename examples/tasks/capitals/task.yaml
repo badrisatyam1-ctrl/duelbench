@@ -1,0 +1,9 @@
+name: capitals
+description: Capital cities, including a few that changed or are often confused.
+tags: [example, knowledge]
+dataset:
+  path: data.jsonl
+prompt: "What is the capital of {{ country }}? Answer with the city name only."
+scorer: includes
+generate: {max_tokens: 64, temperature: 0}
+license: MIT

@@ -1,0 +1,13 @@
+# A frontier API against a local model; SimpleQA is graded by a judge model.
+#   export ANTHROPIC_API_KEY=... OPENAI_API_KEY=...
+name: api-vs-local
+models:
+  - claude=anthropic:claude-opus-5-5?effort=medium
+  - local=ollama:qwen3:8b
+tasks:
+  - aime:2026
+  - simpleqa:verified
+  - multipl_e:go
+judge: anthropic:claude-sonnet-5-5
+limit: 200
+epochs: 1

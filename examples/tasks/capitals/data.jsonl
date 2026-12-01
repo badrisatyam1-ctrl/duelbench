@@ -1,0 +1,12 @@
+{"id": "fr", "country": "France", "answer": "Paris"}
+{"id": "au", "country": "Australia", "answer": "Canberra"}
+{"id": "ca", "country": "Canada", "answer": "Ottawa"}
+{"id": "br", "country": "Brazil", "answer": ["Brasília", "Brasilia"]}
+{"id": "ng", "country": "Nigeria", "answer": "Abuja"}
+{"id": "mm", "country": "Myanmar", "answer": ["Naypyidaw", "Nay Pyi Taw", "Naypyitaw"]}
+{"id": "kz", "country": "Kazakhstan", "answer": "Astana"}
+{"id": "tr", "country": "Turkey", "answer": "Ankara"}
+{"id": "ch", "country": "Switzerland", "answer": ["Bern", "Berne"]}
+{"id": "za", "country": "South Africa (executive capital)", "answer": "Pretoria"}
+{"id": "bo", "country": "Bolivia (seat of government)", "answer": "La Paz"}
+{"id": "lk", "country": "Sri Lanka (legislative capital)", "answer": ["Sri Jayawardenepura Kotte", "Kotte"]}

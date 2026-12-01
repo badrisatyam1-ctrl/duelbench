@@ -1,0 +1,14 @@
+# Two small local models on maths, reasoning and code.
+#   ollama pull qwen3:1.7b && ollama pull llama3.2:3b
+#   duel run examples/duels/small-llms.yaml
+name: small-llms
+models:
+  - qwen3=ollama:qwen3:1.7b?think=false
+  - llama3.2=ollama:llama3.2:3b
+tasks:
+  - gsm8k
+  - arc_challenge
+  - humaneval_plus
+  - multipl_e:rs
+limit: 100
+seed: 0

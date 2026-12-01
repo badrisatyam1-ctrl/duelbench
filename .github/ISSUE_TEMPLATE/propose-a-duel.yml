@@ -1,0 +1,52 @@
+name: Propose a duel
+description: AIs you would like to see compared, on what, and why it would be interesting.
+title: "Duel: "
+labels: ["duel proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Any kind of AI is welcome, and especially the ones that are not LLMs: classifiers, embedding models,
+        speech models, small specialised networks, agents. Say what you want to learn; the setup can be worked
+        out together in this thread.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What should the duel decide? Why would someone care about the answer?
+      placeholder: "On a CPU-only laptop, is a ResNet-50 more accurate than zero-shot CLIP on ImageNetV2?"
+    validations:
+      required: true
+  - type: textarea
+    id: contestants
+    attributes:
+      label: Contestants
+      description: Specs if you know them (`ollama:...`, `timm:...`, `clip:...`, `py:...`), or links to the models.
+      placeholder: |
+        timm:resnet50.a1_in1k
+        clip:openai/clip-vit-base-patch32
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: A catalog task (`duel tasks`), or a new one to write (describe the items and how to score them).
+      placeholder: "imagenet_v2, 1,000 items"
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who runs it?
+      options:
+        - I will run it and submit the result
+        - I would like someone else to run it
+        - Let's discuss the setup first
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Hardware, settings, anything else
+      description: Where it would run, quantisation, thinking on or off, what might go wrong.

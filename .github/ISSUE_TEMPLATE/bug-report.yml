@@ -1,0 +1,31 @@
+name: Bug report
+description: Something fails, or a number looks wrong.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran
+      description: The exact command or duel file. Remove API keys and personal paths.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: For a wrong score, paste one record from records.jsonl (its output, answer and target).
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `duel doctor`
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message or run.log excerpt
+      description: Run with `DUELBENCH_DEBUG=1` to get the full traceback.
+      render: text
