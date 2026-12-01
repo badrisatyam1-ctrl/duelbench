@@ -2,7 +2,7 @@
 
 **Any AI against any other, on the same items, with statistics that say who really wins.**
 
-[![ci](https://github.com/cyyyp100/duelbench/actions/workflows/ci.yml/badge.svg)](https://github.com/cyyyp100/duelbench/actions/workflows/ci.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue) ![python: 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![status: alpha](https://img.shields.io/badge/status-alpha-orange) ![local AI first](https://img.shields.io/badge/local%20AI-first-blueviolet) [![results: welcome](https://img.shields.io/badge/results-welcome-brightgreen)](https://github.com/cyyyp100/duelbench/blob/main/results/README.md)
+[![ci](https://github.com/cyyyp100/duelbench/actions/workflows/ci.yml/badge.svg)](https://github.com/cyyyp100/duelbench/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/duelbench)](https://pypi.org/project/duelbench/) ![license: MIT](https://img.shields.io/badge/license-MIT-blue) ![python: 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![status: alpha](https://img.shields.io/badge/status-alpha-orange) ![local AI first](https://img.shields.io/badge/local%20AI-first-blueviolet) [![results: welcome](https://img.shields.io/badge/results-welcome-brightgreen)](https://github.com/cyyyp100/duelbench/blob/main/results/README.md)
 
 duelbench puts AI systems head to head on exactly the same items: LLMs (local with Ollama, llama.cpp or vLLM,
 or through an API), image classifiers, embedding models, agents, or your own Python function. It records every
